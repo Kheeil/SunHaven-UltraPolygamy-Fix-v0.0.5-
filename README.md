@@ -1,18 +1,24 @@
-# Unofficial Fix for Ultra Polygamy Mod (v0.0.5)
+# Unofficial Fix & Enhanced Ultra Polygamy Mod (v0.0.6)
 
-Recompiled and fixed for the latest version of **Sun Haven** (BepInEx 5 x64).  
-Original mod by **vurawnica**, updated by **wolfitdm / Werri**.
+Recompiled, fixed, and expanded for the latest version of **Sun Haven** (BepInEx 5 x64).  
+Original mod by **vurawnica**, previous updates by **wolfitdm / Werri**.
 
 ## Download
-👉 **[Download the latest release (.zip) here](https://github.com/Kheeil/SunHaven-UltraPolygamy-Fix-v0.0.5-/releases/latest)**
+👉 **[Download the latest release (.zip) here](https://github.com/Kheeil/SunHaven-UltraPolygamy-Fix/releases/latest)**
 
 *(Do not download `PolygamyPlugin.cs` alone — download the `.zip` file from the **Assets** section in Releases.)*
 
-## What was fixed
-* **Fixed crash on startup (`Awake`):** Fixed case-sensitive typo (`"OnChangescene"` → `"OnChangeScene"`) and added null checks before patching so Harmony loads reliably.
-* **Fixed Love Letter & Wedding Ring patches:** Added missing `ref` to `__result`, fixed early return logic when proposals should be declined, and removed conflicting `Postfix` overrides so all dialogues properly use the game's native `ScriptLocalization` (works in any language).
-* **Fixed Marriage Bed menu (`RequestSleep`):** Fixed `Prefix` returning `true` instead of `false`, which caused the vanilla sleep prompt to overlap the "Change main spouse" menu.
-* **Added missing Elyssia & Thorian support** in `HandleMemoryLossPotion` and cleaned up null checks in divorce and spouse switching.
+## Features (v0.0.6)
+* **Bilingual Single DLL (EN / ES):** Automatically detects Sun Haven's active language (`Auto`), or lets you force English/Spanish in the config.
+* **Automatic Daily Spouse Rotation:** Choose between `Manual`, `Sequential`, or `Random` daily rotation for who lives at home, with optional **Whitelist** and **Blacklist** filters.
+* **Wedding Anniversaries:** Automatically records the season and day of each marriage. On your anniversary, you get a morning notification and that spouse is prioritized at home for the day.
+* **All Spouses Act Married:** Optional toggle (enabled by default) so all of your spouses treat you as married in town (dialogues & gifts), not just the one currently living at home.
+* **Immersive Marriage Bed Menu:** Natural dialogue options, plus a toggle to stay with your current spouse for one more day without resetting your rotation.
+* **Morning Notifications & Status Hotkey:** Subtle in-game notifications on spouse rotation, rainy days, and anniversaries, plus an optional hotkey to check your married list anytime.
+* **Ceremony Softlock Prevention:** Safely clears stuck marriage quests so subsequent weddings start cleanly.
+
+## Configuration
+All settings can be edited in `BepInEx/config/vurawnica.sunhaven.polygamy.cfg` or live in-game using **ModConfMenu** / **ConfigurationManager**.
 
 ## Installation
 1. Install **BepInEx 5 (x64)** for Sun Haven.
